@@ -7,17 +7,17 @@
 
 char *my_revstr(char *str)
 {
-    int i = 0;
-    int y, z = 0;
+    char temp;
+    int idx;
+    int lenght;
 
-    while (str[i] != '\0') {
-        i++;
+    idx = 0;
+    lenght = my_strlen(str) - 1;
+    while (idx <= lenght / 2) {
+        temp = str[idx];
+        str[idx] = str[lenght - idx];
+        str[lenght - idx] = temp;
+	idx += 1;
     }
-    i--;
-    for (int z = 0; z != i; z++) {
-        y = str[z];
-        str[z] = str[i];
-        str[i] = y;
-        i--;
-    }
+    return (str);
 }
