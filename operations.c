@@ -51,7 +51,7 @@ int divis(char *op1, char *op2)
     return sum;
 }
 
-int add_subs_p2(char *op22)
+int add_p2(char *op22)
 {
     int ope2 = 0;
     int r = 1;
@@ -69,7 +69,7 @@ int add_subs_p2(char *op22)
     return ope2;
 }
 
-int add_subs(char *op1, char *op2)
+int add(char *op1, char *op2)
 {
     int ope1 = 0;
     int ope2 = 0;
@@ -87,7 +87,7 @@ int add_subs(char *op1, char *op2)
             r *= 10;
         }
     }
-    ope2 = add_subs_p2(op2);
+    ope2 = add_p2(op2);
     sum = ope1 + ope2;
     return sum;
 }
