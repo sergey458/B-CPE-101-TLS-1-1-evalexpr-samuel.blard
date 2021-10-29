@@ -70,15 +70,3 @@ int makeop(char *op1, char operand, char *op2)
     }
     return res;
 }
-
-int main()
-{
-    int res = 0;
-    char op01[] = {"5"};
-    char op02[] = {"2"};
-    char operand1 = '%';
-
-    res = makeop(op01, operand1, op02);
-    my_put_nbr(res);
-    return res;
-}
