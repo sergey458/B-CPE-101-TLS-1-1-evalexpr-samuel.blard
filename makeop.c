@@ -38,8 +38,7 @@ int subs(char *op1, char *op2)
     for (int k = 0; op1[k] != '\0'; k++) {
         if (op1[k] == '-') {
             ope1 = ope1 * (-1);
-        }
-        else {
+        } else {
             ope1 += (op1[k] - '0') * r;
             r *= 10;
         }
