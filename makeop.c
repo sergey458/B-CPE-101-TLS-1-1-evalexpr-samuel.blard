@@ -4,68 +4,49 @@
 ** File description:
 ** C program
 */
+
 #include "./include/my.h"
 #include <stdio.h>
 #include "operations.c"
 
-int subs_p2(char *op22)
+int subs(int op1, int op2)
 {
-    int ope2 = 0;
-    int r = 1;
     int sum = 0;
 
-    for (int k = 0; op22[k] != '\0'; k++) {
-        if (op22[k] == '-') {
-            ope2 = ope2 * (-1);
-        }
-        else {
-            ope2 += (op22[k] - '0') * r;
-            r *= 10;
-        }
-    }
-    return ope2;
-}
-
-int subs(char *op1, char *op2)
-{
-    int ope1 = 0;
-    int ope2 = 0;
-    int r = 1;
-    int sum = 0;
-
-    op1 = my_revstr(op1);
-    op2 = my_revstr(op2);
-    for (int k = 0; op1[k] != '\0'; k++) {
-        if (op1[k] == '-') {
-            ope1 = ope1 * (-1);
-        } else {
-            ope1 += (op1[k] - '0') * r;
-            r *= 10;
-        }
-    }
-    ope2 = subs_p2(op2);
-    sum = ope1 - ope2;
+    sum = op1 - op2;
     return sum;
 }
 
-int makeop(char *op1, char operand, char *op2)
+int makeop(int op1, char operand, int op2)
 {
     int res = 0;
 
     if (operand == '*') {
-        res = multi(my_strdup(op1), my_strdup(op2));
+        res = multi(op1, op2);
     }
     if (operand == '/') {
-        res = divis(my_strdup(op1), my_strdup(op2));
+        res = divis(op1, op2);
     }
     if (operand == '%') {
-        res = modulo(my_strdup(op1), my_strdup(op2));
+        res = modulo(op1, op2);
     }
     if (operand == '+') {
-        res = add(my_strdup(op1), my_strdup(op2));
+        res = add(op1, op2);
     }
     if (operand == '-') {
-        res = subs(my_strdup(op1), my_strdup(op2));
+        res = subs(op1, op2);
     }
+    return res;
+}
+
+int main(void)
+{
+    int res;
+    int a = 5;
+    char b = '-';
+    int c = -1;
+
+    res = makeop(a, b, c);
+    my_put_nbr(res);
     return res;
 }
