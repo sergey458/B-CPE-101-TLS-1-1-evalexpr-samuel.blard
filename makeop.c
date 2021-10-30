@@ -38,15 +38,3 @@ int makeop(int op1, char operand, int op2)
     }
     return res;
 }
-
-int main(void)
-{
-    int res;
-    int a = 5;
-    char b = '-';
-    int c = -1;
-
-    res = makeop(a, b, c);
-    my_put_nbr(res);
-    return res;
-}
