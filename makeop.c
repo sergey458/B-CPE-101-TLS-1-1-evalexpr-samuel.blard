@@ -7,7 +7,11 @@
 
 #include "./include/my.h"
 #include <stdio.h>
-#include "operations.c"
+int multi(int op1, int op2);
+int divis(int op1, int op2);
+int modulo(int op1, int op2);
+int add(int op1, int op2);
+
 
 int subs(int op1, int op2)
 {
