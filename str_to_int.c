@@ -6,6 +6,8 @@
 */
 
 #include "include/my.h"
+int makeop(int op1, char operand, int op2);
+
 int find_operand(char *str)
 {
     char op[] = "*/%+-";
@@ -27,6 +29,7 @@ int str_to_int(char *str)
     int nb2 = 0;
     int cmb = 0;
     int n = 1;
+    int res;
     int operand_i = 0;
     char operand;
 
@@ -49,7 +52,49 @@ int str_to_int(char *str)
             n*=10;
         }
     }
+
     my_put_nbr(nb1);
     my_putchar(operand);
     my_put_nbr(nb2);
+    //res = makeop(nb1, operand, nb2);
+    my_put_nbr(res);
+    return res;
+}
+
+int long_str(char *str) {
+    char op[] = "()*/%+-";
+    char operand[30000];
+    int *numbers;
+    int indexo = 0;
+    int indexnb = 0;
+    int multip = 1;
+
+    numbers = malloc(sizeof(char) * my_strlen(str));
+    for (int i = 0; str[i] != '\0'; i++) {
+        for (int j = 0; op[j] != '\0'; j++) {
+            if (str[i] == op[j]) {
+                operand[indexo] = op[j];
+                //my_putchar(operand[indexo]);
+                indexo++;
+                multip = 1;
+                //my_putchar(operand[indexo]);
+            } else {
+                numbers[indexnb] = (str[i] - '0') * multip;
+                my_put_nbr(numbers[indexnb]);
+                my_putchar('\n');
+                indexnb++;
+                multip*=10;
+            }
+        }
+    }
+    my_putstr(operand);
+    //my_put_nbr(numbers);
+}
+
+int main(int ac, char **av)
+{
+    if (ac == 2) {
+        long_str(av[1]);
+    }
+    return 0;
 }
